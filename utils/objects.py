@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List
+from typing import List, Literal
 
 class Analyst(BaseModel):
     name: str = Field(description="name of the research analyst")
@@ -11,3 +11,5 @@ class Analyst(BaseModel):
         return f"Name: {self.name}\nRole: {self.role}\nAffiliation: {self.affiliation}\nDescription: {self.description}"
 class Perspectives(BaseModel):
     analysts: List[Analyst] = Field(description="comprehensive list of analysts with their roles and affiliations")
+class FeedbackResponse(BaseModel):
+    decision: Literal["approve", "revise"] = Field(description="approve to keep the current analysts and continue, revise to regenerate them")
