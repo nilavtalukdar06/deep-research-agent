@@ -12,3 +12,4 @@ wheels/
 #envs
 .env
 .env.local
+.langgraph_api/
