@@ -1,11 +1,11 @@
 from typing import TypedDict
 from dotenv import load_dotenv
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, get_buffer_string
 from langgraph.types import interrupt
 from utils.objects import Analyst, FeedbackResponse, Perspectives, SearchQuery
 from utils.states import GenerateAnalystsState, InterviewState
 from utils.models import model
-from utils.prompts import get_answer_instruction, get_create_analysts_prompt, get_feedback_response_prompt, get_generate_question_prompt, get_search_instruction
+from utils.prompts import get_answer_instruction, get_create_analysts_prompt, get_feedback_response_prompt, get_generate_question_prompt, get_search_instruction, get_section_writer_instruction
 from langchain_tavily import TavilySearch
 
 load_dotenv()
@@ -97,3 +97,17 @@ def generate_answer(state: InterviewState):
     answer = model.invoke([system_message]+messages)
     answer.name = "expert"
     return {"messages": [answer]}
+def save_interview(state: InterviewState):
+    messages = state["messages"]
+    interview = get_buffer_string(messages)
+    return {"interview": interview}
+def write_section(state: InterviewState):
+    context = state["context"]
+    interview = state["interview"]
+    analyst = state["analyst"]
+    if isinstance(analyst, dict):
+        analyst = Analyst.model_validate(analyst)
+    section_writer_instruction = get_section_writer_instruction(analyst.description)
+    system_message = SystemMessage(content=section_writer_instruction)
+    section = model.invoke([system_message]+[HumanMessage(content=f"use the web search context: {context} and the interview context: {interview} to write the section")]).content
+    return {"sections": [section]}
