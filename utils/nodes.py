@@ -2,10 +2,11 @@ from typing import TypedDict
 from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langgraph.types import interrupt
-from utils.objects import Analyst, FeedbackResponse, Perspectives
+from utils.objects import Analyst, FeedbackResponse, Perspectives, SearchQuery
 from utils.states import GenerateAnalystsState, InterviewState
 from utils.models import model
-from utils.prompts import get_create_analysts_prompt, get_feedback_response_prompt, get_generate_question_prompt
+from utils.prompts import get_create_analysts_prompt, get_feedback_response_prompt, get_generate_question_prompt, get_search_instruction
+from langchain_tavily import TavilySearch
 
 load_dotenv()
 
@@ -53,4 +54,35 @@ def generate_question(state: InterviewState):
     system_prompt = get_generate_question_prompt(goals=analyst.persona)
     question = model.invoke([SystemMessage(system_prompt)]+messages)
     return {"messages": [question]}
-    
+def search_web_1(state: InterviewState):
+    search_instruction = get_search_instruction()
+    structured_model = model.with_structured_output(SearchQuery)
+    system_message = SystemMessage(content=search_instruction)
+    structured_output = structured_model.invoke([system_message]+state.get("messages"))
+    search_query = structured_output.search_query
+    web_search = TavilySearch(max_results=3)
+    data = web_search.invoke({"query": search_query})
+    search_docs = data.get("results", data)
+    formatted_search_docs = "\n\n---\n\n".join(
+        [
+            f'<Document href="{doc["url"]}" />\n{doc["content"]}\n</Document>'
+            for doc in search_docs
+        ]
+    )
+    return {"context": formatted_search_docs}
+def search_web_1(state: InterviewState):
+    search_instruction = get_search_instruction()
+    structured_model = model.with_structured_output(SearchQuery)
+    system_message = SystemMessage(content=search_instruction)
+    structured_output = structured_model.invoke([system_message]+state.get("messages"))
+    search_query = structured_output.search_query
+    web_search = TavilySearch(max_results=3)
+    data = web_search.invoke({"query": search_query})
+    search_docs = data.get("results", data)
+    formatted_search_docs = "\n\n---\n\n".join(
+        [
+            f'<Document href="{doc["url"]}" />\n{doc["content"]}\n</Document>'
+            for doc in search_docs
+        ]
+    )
+    return {"context": formatted_search_docs}

@@ -13,3 +13,5 @@ class Perspectives(BaseModel):
     analysts: List[Analyst] = Field(description="comprehensive list of analysts with their roles and affiliations")
 class FeedbackResponse(BaseModel):
     decision: Literal["approve", "revise"] = Field(description="approve to keep the current analysts and continue, revise to regenerate them")
+class SearchQuery(BaseModel):
+    search_query: str = Field(description="create a search query for the web search for the given question and the existing context")
