@@ -5,7 +5,7 @@ from langgraph.types import interrupt
 from utils.objects import Analyst, FeedbackResponse, Perspectives, SearchQuery
 from utils.states import GenerateAnalystsState, InterviewState
 from utils.models import model
-from utils.prompts import get_create_analysts_prompt, get_feedback_response_prompt, get_generate_question_prompt, get_search_instruction
+from utils.prompts import get_answer_instruction, get_create_analysts_prompt, get_feedback_response_prompt, get_generate_question_prompt, get_search_instruction
 from langchain_tavily import TavilySearch
 
 load_dotenv()
@@ -86,3 +86,14 @@ def search_web_1(state: InterviewState):
         ]
     )
     return {"context": formatted_search_docs}
+def generate_answer(state: InterviewState):
+    context = state["context"]
+    messages = state["messages"]
+    analyst = state["analyst"]
+    if isinstance(analyst, dict):
+        analyst = Analyst.model_validate(analyst)
+    answer_instruction = get_answer_instruction(analyst.persona, context)
+    system_message = SystemMessage(content=answer_instruction)
+    answer = model.invoke([system_message]+messages)
+    answer.name = "expert"
+    return {"messages": [answer]}
