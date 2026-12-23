@@ -69,8 +69,8 @@ def search_web_1(state: InterviewState):
             for doc in search_docs
         ]
     )
-    return {"context": formatted_search_docs}
-def search_web_1(state: InterviewState):
+    return {"context": [formatted_search_docs]}
+def search_web_2(state: InterviewState):
     search_instruction = get_search_instruction()
     structured_model = model.with_structured_output(SearchQuery)
     system_message = SystemMessage(content=search_instruction)
@@ -85,9 +85,9 @@ def search_web_1(state: InterviewState):
             for doc in search_docs
         ]
     )
-    return {"context": formatted_search_docs}
+    return {"context": [formatted_search_docs]}
 def generate_answer(state: InterviewState):
-    context = state["context"]
+    context = "\n\n---\n\n".join(state["context"])
     messages = state["messages"]
     analyst = state["analyst"]
     if isinstance(analyst, dict):
@@ -102,7 +102,7 @@ def save_interview(state: InterviewState):
     interview = get_buffer_string(messages)
     return {"interview": interview}
 def write_section(state: InterviewState):
-    context = state["context"]
+    context = "\n\n---\n\n".join(state["context"])
     interview = state["interview"]
     analyst = state["analyst"]
     if isinstance(analyst, dict):
