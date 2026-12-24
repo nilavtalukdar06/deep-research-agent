@@ -1,23 +1,3 @@
-def get_create_analysts_prompt(topic: str, human_analyst_feedback: str, max_analysts: int) -> str:
-    create_analysts_prompt = f"""
-    you are tasked with creating of AI analyst personas. Follow these instructions:
-    1. First review the research topic and {topic}
-    2. Examine any editorial feedback that has been optionally provided to guide the creation of the analysts {human_analyst_feedback}
-    3. Determine the most interesting themes based upon documents and / or feedback above.
-    4. Pick the top {max_analysts} themes.
-    5. Assign one analyst to each theme.
-    """
-    return create_analysts_prompt
-def get_feedback_response_prompt(feedback: str) -> str:
-    feedback_prompt = f"""
-    The user was shown a list of AI analyst personas and asked: "Are these analysts ok for you?"
-    Classify their reply.
-    - "revise": the reply asks for a change to the analysts, or says they are not ok.
-    - "approve": anything else, including agreement, praise, having nothing to add, or asking to continue, finish or stop.
-    If the reply does not ask for a change and does not reject the analysts, choose "approve".
-    The reply is: {feedback}
-    """
-    return feedback_prompt
 def get_generate_question_prompt(goals: list[str]) -> str:
     generate_question_prompt = f"""You are an analyst tasked with interviewing an expert to learn about a specific topic. 
     Your goal is boil down to interesting and specific insights related to your topic.
@@ -29,6 +9,8 @@ def get_generate_question_prompt(goals: list[str]) -> str:
     When you are satisfied with your understanding, complete the interview with: "Thank you so much for your help!"
     Remember to stay in character throughout your response, reflecting the persona and goals provided to you."""
     return generate_question_prompt
+
+
 def get_search_instruction() -> str:
     search_instruction = """You will be given a conversation between an analyst and an expert. 
     Your goal is to generate a well-structured query for use in retrieval and / or web-search related to the conversation.
@@ -36,6 +18,8 @@ def get_search_instruction() -> str:
     Pay particular attention to the final question posed by the analyst.
     Convert this final question into a well-structured web search query"""
     return search_instruction
+
+
 def get_answer_instruction(goals: str, context: str) -> str:
     answer_instruction = f"""You are an expert being interviewed by an analyst.
     Here is analyst area of focus: {goals}. 
@@ -53,6 +37,8 @@ def get_answer_instruction(goals: str, context: str) -> str:
     [1] assistant/docs/llama3_1.pdf, page 7 
     And skip the addition of the brackets as well as the Document source preamble in your citation."""
     return answer_instruction
+
+
 def get_section_writer_instruction(focus: str) -> str:
     section_writer_instruction = f"""You are an expert technical writer. 
     Your task is to create a short, easily digestible section of a report based on a set of source documents.
@@ -92,41 +78,3 @@ def get_section_writer_instruction(focus: str) -> str:
     - Include no preamble before the title of the report
     - Check that all guidelines have been followed"""
     return section_writer_instruction
-def get_intro_conclusion_instruction(topic: str, formatted_str_sections: str) -> str:
-    intro_conclusion_instruction = f"""You are a technical writer finishing a report on {topic}
-    You will be given all of the sections of the report.
-    You job is to write a crisp and compelling introduction or conclusion section.
-    The user will instruct you whether to write the introduction or conclusion.
-    Include no pre-amble for either section.
-    Target around 100 words, crisply previewing (for introduction) or recapping (for conclusion) all of the sections of the report.
-    Use markdown formatting. 
-    For your introduction, create a compelling title and use the # header for the title.
-    For your introduction, use ## Introduction as the section header. 
-    For your conclusion, use ## Conclusion as the section header.
-    Here are the sections to reflect on for writing: {formatted_str_sections}"""
-    return intro_conclusion_instruction
-def get_report_writer_instruction(topic: str, context: str) -> str:
-    report_writer_instruction = f"""You are a technical writer creating a report on this overall topic: 
-    {topic}
-    You have a team of analysts. Each analyst has done two things: 
-    1. They conducted an interview with an expert on a specific sub-topic.
-    2. They write up their finding into a memo.
-    Your task: 
-    1. You will be given a collection of memos from your analysts.
-    2. Think carefully about the insights from each memo.
-    3. Consolidate these into a crisp overall summary that ties together the central ideas from all of the memos. 
-    4. Summarize the central points in each memo into a cohesive single narrative.
-    To format your report:
-    1. Use markdown formatting. 
-    2. Include no pre-amble for the report.
-    3. Use no sub-heading. 
-    4. Start your report with a single title header: ## Insights
-    5. Do not mention any analyst names in your report.
-    6. Preserve any citations in the memos, which will be annotated in brackets, for example [1] or [2].
-    7. Create a final, consolidated list of sources and add to a Sources section with the `## Sources` header.
-    8. List your sources in order and do not repeat.
-    [1] Source 1
-    [2] Source 2
-    Here are the memos from your analysts to build your report from: 
-    {context}"""
-    return report_writer_instruction

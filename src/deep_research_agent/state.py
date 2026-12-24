@@ -1,7 +1,7 @@
 from operator import add
 from typing import Annotated, Optional
 from typing_extensions import NotRequired, TypedDict
-from utils.objects import Analyst
+from deep_research_agent.schemas import Analyst
 from langchain_core.messages import AnyMessage
 from langgraph.graph import MessagesState
 from langgraph.graph.message import add_messages

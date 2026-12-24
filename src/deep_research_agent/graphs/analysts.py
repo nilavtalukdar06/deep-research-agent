@@ -1,10 +1,8 @@
-from dotenv import load_dotenv
-from utils.edges import should_continue
-from utils.nodes import create_analysts, human_feedback
-from langgraph.graph import START, END, StateGraph
-from utils.states import GenerateAnalystsState
+from langgraph.graph import END, START, StateGraph
 
-load_dotenv()
+from deep_research_agent.nodes.analysts import create_analysts, human_feedback
+from deep_research_agent.routing import should_continue
+from deep_research_agent.state import GenerateAnalystsState
 
 builder = StateGraph(GenerateAnalystsState)
 

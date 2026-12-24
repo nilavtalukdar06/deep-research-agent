@@ -1,6 +1,6 @@
 from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.types import Send
-from utils.states import GenerateAnalystsState, InterviewState, ResearchGraphState
+from deep_research_agent.state import GenerateAnalystsState, InterviewState, ResearchGraphState
 
 def should_continue(state: GenerateAnalystsState):
     human_feedback = state.get("human_analyst_feedback", None)

@@ -1,9 +1,15 @@
 from langgraph.graph import END, START, StateGraph
 
-from utils.edges import route_messages
-from utils.nodes import generate_answer, generate_question, save_interview, search_web_1, search_web_2, write_section
-from utils.states import InterviewState
-
+from deep_research_agent.nodes.interview import (
+    generate_answer,
+    generate_question,
+    save_interview,
+    search_web_1,
+    search_web_2,
+    write_section,
+)
+from deep_research_agent.routing import route_messages
+from deep_research_agent.state import InterviewState
 
 interview_builder = StateGraph(InterviewState)
 
