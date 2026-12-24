@@ -2,7 +2,8 @@
   "dependencies": ["."],
   "graphs": {
     "create_analysts": "create_analysts:graph",
-    "interview_analyst": "interview_analyst:question_answer_graph"
+    "interview_analyst": "interview_analyst:question_answer_graph",
+    "research_agent": "agent:graph"
   },
   "env": ".env"
 }
