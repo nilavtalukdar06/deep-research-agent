@@ -36,7 +36,7 @@ def write_conclusion(state: ResearchGraphState):
 def finalize_report(state: ResearchGraphState):
     content = state["content"]
     if content.startswith("## Insights"):
-        content = content.strip("## Insights")
+        content = content.removeprefix("## Insights")
     if "## Sources" in content:
         try:
             content, sources = content.split("\n## Sources\n")
